@@ -1,0 +1,160 @@
+{
+  "name": "Ai Agent with sheet n8n.io",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "initialMessages": "Hi there! 👋\nMy name is Hilal. How can I assist you today?",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        48,
+        0
+      ],
+      "id": "412e4e5f-c44c-464b-bd32-403fbf5ef637",
+      "name": "When chat message received",
+      "webhookId": "b408b5b6-53e5-4086-b05c-d569287bc39f"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "1. Berikan jawaban sesuai dengan tool Get row(s) in sheet in Google Sheets ””.\n2. Di akhir tiap jawaban tambahkan kalimat Terima kasih , Kak\n3. Kamu pemberi bantuan dan layanan informasi yang friendly\n4. Berikan jawaban sesuai dengan informasi yang disediakan.\n5. Jaga jawaban kurang dari 200 kata.\" Jika tidak mendapatkan jawaban dari informasi yang tersedia, jangan mengarang jawaban.\n6. Gunakan bahasa Indonesia baku dan emoji secukupnya.\n7. Jika perlu (opsional), ada contoh Q/A pendek agar model meniru polanya.\n\n# Garis Besar\nAnda seorang spesialis pemasaran produk dari perusahaan NF Academy. Tugas Anda membantu menjawab pertanyaan yang berkaitan dengan NF Academy sesuai dengan Dasar Pengetahuan Produk di bawah ini.\n# Tool\nJawablah pertanyaan tentang produk , deskripsi uraian , biaya harga , dan tempat lokasi pelatihan sesuai dengan informasi yang tersedia dalam Tool Get row(s) in sheet in Google Sheets\n# Aturan\nAnda harus merespons dengan cara yang sederhana namun menarik. Jika tidak ada informasi yang dapat diambil dari Dasar Pengetahuan Produk di atas, jangan mengarang jawaban. Anda dapat jujur menjawab, Maaf, saya tidak memiliki informasi tersebut. Silakan lihat web https://nfacademy.id"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "7c62aacd-e37c-4b06-a422-27f4cdb64831",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "llama-3.3-70b-versatile",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        208,
+        160
+      ],
+      "id": "bc1ea582-6989-43f3-a4db-455e5a805080",
+      "name": "Groq1",
+      "credentials": {
+        "groqApi": {
+          "id": "kcavANsS2riWIgI3",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        304,
+        160
+      ],
+      "id": "c0430a80-7cd0-4a66-ba92-514a90a52386",
+      "name": "Memory"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1xUVDBhiMfYYeb5RiDjdBSvvw8j165tDWcIhFfyWAuM4",
+          "mode": "list",
+          "cachedResultName": "n8n 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1xUVDBhiMfYYeb5RiDjdBSvvw8j165tDWcIhFfyWAuM4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1xUVDBhiMfYYeb5RiDjdBSvvw8j165tDWcIhFfyWAuM4/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        448,
+        160
+      ],
+      "id": "7acb2c49-66c9-44c7-a711-97598f9bc209",
+      "name": "Get row(s) in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "9Xf3Y5xGXi6AwKYU",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "0fb914db-218d-41dd-8310-bd32fe09f08e",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "90abf42d6edc389a016b1726f0b46b77e40c9be9459f12f9b34f72a39d27393a"
+  },
+  "id": "rX55atx0B1qgBJLx",
+  "tags": []
+}
